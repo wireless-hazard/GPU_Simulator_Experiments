@@ -1,0 +1,16 @@
+# Simulator outputs
+*.sqlite3
+*.sqlite3-journal
+akita_sim_*
+isa_*.debug
+
+# Kernel build scratch (build-gfx942.sh)
+.gfx942.*
+# Build output; the copy embedded by the experiment (experiments/*/) is tracked.
+kernels/**/*.hsaco
+kernels/**/*.o
+kernels/**/*.bc
+kernels/**/*.ll
+
+# Compiled experiment binaries
+experiments/*/bin/
