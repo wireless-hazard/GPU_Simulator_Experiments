@@ -14,3 +14,8 @@ kernels/**/*.ll
 
 # Compiled experiment binaries
 experiments/*/bin/
+
+# Module build outputs
+modules/*/bin/
+modules/*/kernels/*.hsaco
+modules/**/out/
