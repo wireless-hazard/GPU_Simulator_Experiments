@@ -17,7 +17,7 @@
  * memory and to the MMIO doorbell page mapped at queue creation.
  *
  *   ./doorbell                      3 launches
- *   ./doorbell -n 5 -size 64        a ring of the minimum size; watch it fill
+ *   ./doorbell -n 70 -size 64       the minimum ring size (64); index 64 wraps to slot 0
  *   ./doorbell -hsaco path/to/empty.hsaco
  *
  * Needs an AMD GPU (/dev/kfd). Elsewhere it exits with status 2.

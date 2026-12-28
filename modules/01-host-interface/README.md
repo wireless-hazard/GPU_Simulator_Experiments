@@ -184,14 +184,16 @@ nanosecond measured is the launch path. The simulator uses MGPUSim's own copy
 (`mgpusim/amd/benchmarks/microbench/emptykernel`). The C programs build
 [`kernels/empty.cpp`](kernels/empty.cpp) into `kernels/empty.hsaco`.
 
-| # | Concept | Simulator (`sim/`) | Real hardware (`hw/`) |
-| --- | --- | --- | --- |
-| 01 | the 64-byte packet | build/decode a packet with MGPUSim's struct | the same with `hsa_kernel_dispatch_packet_t` (runs anywhere) |
-| 02 | ring slot, doorbell, user-mode submission | sniff every message of the launch path | create a queue, write slots, ring the doorbell yourself |
-| 03 | ring capacity, back-pressure, read-ahead, ring location | sweep slots / prefetch / HBM vs host | sweep queue sizes; `HSA_ALLOCATE_QUEUE_DEV_MEM` |
-| 04 | the timeline, with another tool | `-trace-vis` + SQL + Daisen | ROCr dispatch timestamps; `rocprofv3` |
+| # | Concept | Simulator (`sim/`) | Real hardware (`hw/`) | Guide |
+| --- | --- | --- | --- | --- |
+| 01 | the 64-byte packet | build/decode a packet with MGPUSim's struct | the same with `hsa_kernel_dispatch_packet_t` (runs anywhere) | [concepts and sources](examples/01_packet_anatomy/README.md) |
+| 02 | ring slot, doorbell, user-mode submission | sniff every message of the launch path | create a queue, write slots, ring the doorbell yourself | [concepts and sources](examples/02_doorbell_sniffer/README.md) |
+| 03 | ring capacity, back-pressure, read-ahead, ring location | sweep slots / prefetch / HBM vs host | sweep queue sizes; `HSA_ALLOCATE_QUEUE_DEV_MEM` | [concepts and sources](examples/03_ring_sweep/README.md) |
+| 04 | the timeline, with another tool | `-trace-vis` + SQL + Daisen | ROCr dispatch timestamps; `rocprofv3` | [concepts and sources](examples/04_launch_timeline/README.md) |
 
 ### 01 Packet anatomy
+
+Concepts, code map and sources: [examples/01_packet_anatomy/README.md](examples/01_packet_anatomy/README.md).
 
 ```sh
 bin/packet_anatomy_sim                                           # = go run ./examples/01_packet_anatomy/sim
@@ -227,6 +229,8 @@ Go struct with `reflect` at start-up, and the C version checks it with
 programs would not start or would not compile.
 
 ### 02 Doorbell sniffer
+
+Concepts, code map and sources: [examples/02_doorbell_sniffer/README.md](examples/02_doorbell_sniffer/README.md).
 
 ```sh
 bin/doorbell_sniffer_sim                         # 3 launches on the default ring (64 slots in HBM)
@@ -279,6 +283,8 @@ completion. The five publish steps live in `lab_publish()` in
 [`hw/common/hsa_lab.c`](hw/common/hsa_lab.c), one commented block per step.
 
 ### 03 Ring sweep
+
+Concepts, code map and sources: [examples/03_ring_sweep/README.md](examples/03_ring_sweep/README.md).
 
 ```sh
 bin/ring_sweep_sim                               # 64 back-to-back launches, ~25 s
@@ -339,6 +345,8 @@ HSA_ALLOCATE_QUEUE_DEV_MEM=1 bin/ring_sweep_hw   # ring in device memory (needs 
 > `HSA_ALLOCATE_QUEUE_DEV_MEM` flag in [§3](#3-real-hardware-the-launch-path-in-the-source-code).
 
 ### 04 Launch timeline
+
+Concepts, code map and sources: [examples/04_launch_timeline/README.md](examples/04_launch_timeline/README.md).
 
 ```sh
 examples/04_launch_timeline/sim/run.sh            # record with -trace-vis, query with SQL
